@@ -1,0 +1,7 @@
+To run the backend and frontend at a time:
+
+cd /home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend
+
+mvn spring-boot:run
+
+

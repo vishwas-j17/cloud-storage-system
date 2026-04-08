@@ -1,0 +1,16 @@
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/service/FileService.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/security/JwtUtil.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/dto/AuthResponse.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/dto/RegisterRequest.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/config/SecurityConfig.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/model/User.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/dto/FileResponse.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/repository/FileRepository.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/repository/UserRepository.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/security/CustomUserDetailsService.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/security/JwtAuthFilter.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/controller/AuthController.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/dto/LoginRequest.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/Application.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/controller/FileController.java
+/home/nitinj06/.gemini/antigravity/scratch/cloud-storage-system/backend/src/main/java/com/cloud/model/FileMetadata.java

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CloudVault Dashboard - Manage your cloud files, upload, download, and organize your storage.">
+    <title>CloudVault — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+    <!-- Subtle Background -->
+    <div class="bg-animation subtle">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav glass-card" id="topNav">
+        <div class="nav-brand">
+            <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                <defs>
+                    <linearGradient id="navCloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#6366f1"/>
+                        <stop offset="100%" style="stop-color:#8b5cf6"/>
+                    </linearGradient>
+                </defs>
+                <path d="M36 22a8 8 0 0 0-15.6-2.4A6 6 0 0 0 14 26a6 6 0 0 0 0 12h22a6 6 0 0 0 0-12z" fill="url(#navCloudGrad)" opacity="0.9"/>
+                <path d="M24 20v14m-4-4l4 4 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="nav-title">CloudVault</span>
+        </div>
+        <div class="nav-actions">
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span class="user-name" id="userName">User</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="logoutBtn" title="Sign out">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Storage Overview Cards -->
+        <section class="stats-grid" id="statsGrid">
+            <div class="stat-card glass-card">
+                <div class="stat-icon storage-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Storage Used</p>
+                    <p class="stat-value" id="storageUsed">0 B</p>
+                </div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-icon files-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Total Files</p>
+                    <p class="stat-value" id="totalFiles">0</p>
+                </div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-icon upload-stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 16 12 12 8 16"/>
+                        <line x1="12" y1="12" x2="12" y2="21"/>
+                        <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Quick Upload</p>
+                    <button class="btn btn-primary btn-sm" id="quickUploadBtn">Upload File</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Area -->
+        <section class="upload-section glass-card" id="uploadSection">
+            <div class="upload-dropzone" id="dropzone">
+                <div class="dropzone-content">
+                    <div class="upload-icon-wrapper">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polyline points="16 16 12 12 8 16"/>
+                            <line x1="12" y1="12" x2="12" y2="21"/>
+                            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                            <polyline points="16 16 12 12 8 16"/>
+                        </svg>
+                    </div>
+                    <h3>Drag & drop files here</h3>
+                    <p>or click to browse your device</p>
+                    <p class="upload-hint">Supports documents, images, videos up to 100MB</p>
+                </div>
+                <input type="file" id="fileInput" multiple style="display:none">
+            </div>
+
+            <!-- Upload Progress -->
+            <div class="upload-progress-container" id="uploadProgressContainer" style="display:none">
+                <div class="upload-progress-item" id="uploadProgressItem">
+                    <div class="progress-file-info">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <span class="progress-filename" id="progressFilename">file.txt</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                        </div>
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- File Search -->
+        <section class="search-section">
+            <div class="search-wrapper glass-card">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search your files...">
+            </div>
+        </section>
+
+        <!-- Files Table -->
+        <section class="files-section glass-card" id="filesSection">
+            <div class="files-header">
+                <h2 class="files-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    My Files
+                </h2>
+                <span class="files-count" id="filesCount">0 files</span>
+            </div>
+
+            <!-- File List -->
+            <div class="files-list" id="filesList">
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <h3>No files yet</h3>
+                    <p>Upload your first file to get started</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="modal-overlay" id="deleteModal" style="display:none">
+        <div class="modal glass-card">
+            <div class="modal-icon danger">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+            </div>
+            <h3>Delete File?</h3>
+            <p class="modal-text">This action cannot be undone. The file will be permanently removed from storage.</p>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="cancelDeleteBtn">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
